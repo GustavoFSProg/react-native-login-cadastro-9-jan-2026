@@ -1,5 +1,6 @@
 import colors from "@/constants/Colors";
 import {
+  Alert,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -10,9 +11,11 @@ import {
   View,
 } from "react-native";
 import { router } from "expo-router";
+// import { Ionicons } from "@expo/vector-icons";
 import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { supabase } from "../../../lib/supabase";
 
 export default function SignUp() {
   const [name, setName] = useState("");
@@ -20,12 +23,24 @@ export default function SignUp() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  function handleSignUp() {
-    console.log({
-      name,
-      email,
-      password,
+  async function handleSignUp() {
+    setLoading(true);
+
+    const { data, error } = await supabase.auth.signUp({
+      email: email,
+      password: password,
     });
+
+    if (error) {
+      console.log("Deu Erro", error.message);
+
+      setLoading(false);
+      return;
+    }
+
+    setLoading(false);
+
+    router.replace("/");
   }
 
   return (
