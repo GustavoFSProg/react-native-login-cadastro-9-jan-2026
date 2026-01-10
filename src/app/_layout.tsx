@@ -5,7 +5,7 @@ export default function MainLayout() {
     <Stack>
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen
-        name="(auth)/signup/page"
+        name="(auth)/signup/index"
         options={{ headerShown: false }}
       />
 

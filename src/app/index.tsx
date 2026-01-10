@@ -12,7 +12,6 @@ export default function Login() {
         </Text>
         <Text style={styles.slogan}>O futuro da programação!!</Text>
       </View>
-      <Text style={styles.texto}>Página Login</Text>
 
       <View style={styles.form}>
         <View>
@@ -61,7 +60,7 @@ const styles = StyleSheet.create({
   },
   slogan: {
     color: colors.white,
-    fontSize: 34,
+    fontSize: 28,
     marginBottom: 34,
   },
   form: {
