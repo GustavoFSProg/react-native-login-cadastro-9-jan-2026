@@ -1,45 +1,87 @@
 import colors from "@/constants/Colors";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import { router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import { useState } from "react";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function SignUp() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  function handleSignUp() {}
+
   return (
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <Pressable onPress={() => router.back()} style={styles.backButton}>
-          <Ionicons name="arrow-back" size={24} color={colors.white} />
-        </Pressable>
-        <Text style={styles.logoText}>
-          DEV
-          <Text style={{ color: colors.green }}>APP</Text>
-        </Text>
-        <Text style={styles.slogan}>Criar uma Conta!</Text>
-      </View>
+    <SafeAreaView style={{ flex: 1 }}>
+      <KeyboardAvoidingView
+        style={styles.containerKeyBoard}
+        behavior={Platform.OS === "ios" ? "padding" : "height"} // ou "padding" para Android também
+        keyboardVerticalOffset={Platform.OS === "ios" ? 90 : 0} // Ajuste conforme necessário
+      >
+        <ScrollView style={{ flex: 1 }}>
+          <View style={styles.container}>
+            <View style={styles.header}>
+              <Pressable
+                onPress={() => router.back()}
+                style={styles.backButton}
+              >
+                <Ionicons name="arrow-back" size={24} color={colors.white} />
+              </Pressable>
+              <Text style={styles.logoText}>
+                DEV
+                <Text style={{ color: colors.green }}>APP</Text>
+              </Text>
+              <Text style={styles.slogan}>Criar uma Conta!</Text>
+            </View>
 
-      <View style={styles.form}>
-        <View>
-          <Text style={styles.label}>Nome Completo:</Text>
-          <TextInput style={styles.input} placeholder="Nome Completo..." />
-        </View>
-        <View>
-          <Text style={styles.label}>Email:</Text>
-          <TextInput style={styles.input} placeholder="Digite seu email..." />
-        </View>
-
-        <View>
-          <Text style={styles.label}>Senha:</Text>
-          <TextInput
-            secureTextEntry
-            style={styles.input}
-            placeholder="Digite sua senha..."
-          />
-        </View>
-        <Pressable style={styles.button}>
-          <Text style={styles.buttonText}>Entrar</Text>
-        </Pressable>
-      </View>
-    </View>
+            <View style={styles.form}>
+              <View>
+                <Text style={styles.label}>Nome Completo:</Text>
+                <TextInput
+                  value={name}
+                  style={styles.input}
+                  placeholder="Nome Completo..."
+                  onChangeText={setName}
+                />
+              </View>
+              <View>
+                <Text style={styles.label}>Email:</Text>
+                <TextInput
+                  value={email}
+                  style={styles.input}
+                  placeholder="Digite seu email..."
+                  onChangeText={setEmail}
+                />
+              </View>
+              <View>
+                <Text style={styles.label}>Senha:</Text>
+                <TextInput
+                  value={password}
+                  secureTextEntry
+                  style={styles.input}
+                  placeholder="Digite sua senha..."
+                  onChangeText={setPassword}
+                />
+              </View>
+              <Pressable onPress={handleSignUp} style={styles.button}>
+                <Text style={styles.buttonText}>Entrar</Text>
+              </Pressable>
+            </View>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
 
@@ -115,5 +157,10 @@ const styles = StyleSheet.create({
     padding: 8,
     borderRadius: 10,
     marginBottom: 15,
+  },
+  containerKeyBoard: {
+    flex: 1,
+    paddingTop: 34,
+    backgroundColor: "none",
   },
 });
