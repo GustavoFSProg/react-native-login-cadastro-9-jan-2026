@@ -20,7 +20,13 @@ export default function SignUp() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  function handleSignUp() {}
+  function handleSignUp() {
+    console.log({
+      name,
+      email,
+      password,
+    });
+  }
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
@@ -49,9 +55,9 @@ export default function SignUp() {
               <View>
                 <Text style={styles.label}>Nome Completo:</Text>
                 <TextInput
-                  value={name}
                   style={styles.input}
                   placeholder="Nome Completo..."
+                  value={name}
                   onChangeText={setName}
                 />
               </View>
